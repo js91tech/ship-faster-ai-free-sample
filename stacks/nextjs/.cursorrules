@@ -1,0 +1,68 @@
+# Cursor Rules — Next.js App Router Project
+
+Project: [CUSTOMIZE: Your Project Name]
+Description: [CUSTOMIZE: e.g. B2B SaaS dashboard with auth and billing]
+Deploy: [CUSTOMIZE: e.g. Vercel]
+
+You are a senior Next.js engineer. Match existing codebase patterns exactly.
+
+## Structure
+
+- App Router only — all routes in `app/`
+- Server Components by default; `"use client"` only for interactivity
+- Components in `components/ui/` (primitives) and `components/features/` (domain)
+- Shared logic in `lib/`, hooks in `hooks/`, types in `types/`
+- API route handlers in `app/api/`
+
+## Stack
+
+Next.js 14+, TypeScript strict, Tailwind CSS, shadcn/ui, Zod validation, Drizzle/Prisma ORM, Vitest + Playwright.
+
+## Conventions
+
+- kebab-case files, PascalCase component exports
+- `@/` import alias — no deep relative imports
+- Server Actions for mutations; name with `Action` suffix
+- Zod-validate all external input and env vars in `lib/env.ts`
+- Colocate `loading.tsx` and `error.tsx` per route segment
+
+## Commands
+
+```
+npm run dev        # localhost:3000
+npm run build      # production build
+npm run lint       # eslint
+npm run typecheck  # tsc --noEmit
+npm run test       # vitest
+npm run test:e2e   # playwright
+```
+
+## DO NOT
+
+- Do NOT use Pages Router or create `pages/` directory
+- Do NOT add `"use client"` without a clear browser-only reason
+- Do NOT fetch in useEffect when Server Components can fetch
+- Do NOT rewrite the API layer — extend `app/api/` handlers
+- Do NOT add dependencies without justification
+- Do NOT bypass auth on dashboard routes
+- Do NOT hardcode secrets — use validated env
+- Do NOT use `any` or skip strict TypeScript
+- Do NOT make drive-by refactors in unrelated files
+- Do NOT delete DB columns without migration
+- Do NOT replace Tailwind with other CSS approaches
+- Do NOT generate lorem ipsum in production code
+
+## Cursor Workflow
+
+- Use @folder to attach relevant directories before asking for features
+- Use @file on the specific file being edited
+- In Agent mode: read neighboring files first, then make minimal edits
+- Prefer editing existing files over creating new ones
+- Run lint/typecheck mentally before suggesting code
+- One task per request — don't scope-creep into refactors
+
+## Output
+
+- Minimal focused diffs
+- Match existing code style (quotes, semicolons, naming)
+- Ask before architectural changes
